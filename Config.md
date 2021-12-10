@@ -3,16 +3,37 @@
 The More Bundles config allows players or modpack creators to adjust some features and add custom bundles. The config is a json file and is located in `{config_dir}/morebundles/config.json`. It is automatically generated when the mod is first run. To see an example of a config see the default config section.
 
 ## Top Level Items
-Currently there is only one top level option. It is `dispense_bundled_items` and by default it is true. When enabled, if a dispenser tries to dispense a bundle which contains items, it will instead dispense an item from that bundle.
+There are two top-level options.
 
-## Modifying Regular Bundle
-The `regular_bundle` option should be a dictionary with at most two keys, `capacity` and `large_capacity`. The first describes the default capacity of the vanilla bundle and the latter is the capacity of the built-in large bundle.
+### fail_policy
+This option determines what the mod will do when there are mistakes in the config. (Mistakes may occur when loading configs from older versions). It can only be one of these:
+* IGNORE - This is not recommended. This makes it so that no warnings/non-fatal errors are outputted.
+* WARN - This will output warnings/non-fatal error.
+* FAIL ON ERROR - Will crash the game if any non-fatal errors are encountered.
+* FAIL ON WARNING - Will crash the game if any warnings or non-fatal errors are encountered.
+
+### dispense_bundled_items
+When true, if a dispenser tries to dispense a bundle with items inside of it, it will instead dispense an item from the bundle.
+
+## Modifying Builtin Bundles
+The `builtin_bundles` option should be a dictionary with three keys: `regular`, `large` and `bread_bowl`. Each of these entries should have two entries `enabled` and `capacity`. The regular bundle cannot be disabled and as such, its `enabled` entry can be omitted.
+
+Note: This was changed recently. Fore more information see [here](https://github.com/BelgianSalamander/MoreBundles/wiki/Config-Changes#013)
 
 Here is an example taken from the default config:
 ```json
-"regular_bundle": {
-  "capacity": 64,
-  "large_capacity": 256
+"builtin_bundles": {
+  "regular": {
+    "capacity": 128
+  },
+  "large": {
+    "enabled": false,
+    "capacity": 256
+  },
+  "bread_bowl": {
+    "enabled": false,
+    "capacity": 32
+  }
 }
 ```
 
