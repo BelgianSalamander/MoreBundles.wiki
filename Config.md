@@ -1,5 +1,7 @@
 # More Bundles Config
 
+## DISCLAIMER: A LOT OF THIS INFORMATION IS OUTDATED AS OF VERSION 0.3.0 AND WILL BE UPDATED SOON
+
 The More Bundles config allows players or modpack creators to adjust some features and add custom bundles. The config is a json file and is located in `{config_dir}/morebundles/config.json`. It is automatically generated when the mod is first run. To see an example of a config see the default config section.
 
 ## Top Level Items
